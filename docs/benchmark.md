@@ -17,7 +17,7 @@ As discussed in the thesis, RoBERTa achieves the highest PR-AUC and ROC-AUC, whi
 
 ## 2. Out-of-distribution evaluation on MemLabs
 
-The thesis reports recovery of 20 known control credentials in each of MemLabs 3, 4 and 5. The tables report Hit@K (Top-100, Top-500 and Top-1000), together with mean, median and best rank.
+The thesis evaluates a set of 20 known control credentials across MemLabs 3, 4 and 5. The tables report Hit@K (Top-100, Top-500 and Top-1000), together with mean, median and best rank.
 
 Summing the Hit@K counts reported in thesis Tables 4.2–4.4 gives:
 
