@@ -13,7 +13,7 @@ Table 4.1 of the thesis reports the following validation results after fine-tuni
 | RoBERTa | 0.2640 | 0.9283 | **0.9915** | **0.9777** | 1.0000 |
 | CANINE | 0.2833 | 0.9018 | 0.9858 | 0.9018 | 0.9858 |
 
-As discussed in the thesis, RoBERTa achieves the highest PR-AUC and ROC-AUC, while PASSGPT achieves the highest F1-score. The thesis states that the training procedure used up to six epochs and selected models by monitoring PR-AUC.
+As discussed in the thesis, RoBERTa achieves the highest PR-AUC and ROC-AUC, while PASSGPT achieves the highest F1-score. The thesis states that the training procedure used up to six epochs and selected models by monitoring PR-AUC. Its methodology chapter reports 84,373 training examples and 21,094 validation examples (105,467 in total) for that training split.
 
 ## 2. Out-of-distribution evaluation on MemLabs
 
@@ -32,7 +32,7 @@ Across these three MemLabs cases, RoBERTa has the highest combined number of hit
 
 ## 3. Dataset and notebook execution record
 
-The supplied Colab notebook contains a separate dataset-building execution. Its output reports:
+The supplied Colab notebook contains a separate dataset-building execution. Its output reports 308,569 final examples, a substantially different total from the 105,467 examples described for the thesis training split. Its output reports:
 
 | Item | Samples |
 |---|---:|
