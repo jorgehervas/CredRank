@@ -17,7 +17,8 @@ This review describes the submitted source snapshot. It intentionally does not r
 3. **Sampling parameter validation.** The plugin describes `sample_ratio` as a percentage from 1 to 100, but the current source does not explicitly reject out-of-range values.
 4. **Empty-string guard.** `es_candidato` is normally called after a 6-character minimum-length filter. As a standalone helper, however, it should explicitly reject an empty string before calculating printable-character ratios.
 5. **Repeated inference when exporting.** With `--save-scores`, the plugin first calls `rank()` and then calls `score()` again to obtain all candidate scores. This can repeat model inference and increase execution time.
-6. **Runtime compatibility.** The source imports Volatility 3 internals and Transformers APIs. Validate it in a clean Python 3.11 environment against the precise Volatility 3 and Transformers versions used for deployment.
+6. **Benchmark source overlap.** The Colab benchmark samples negative examples by source and then globally deduplicates the combined list. The sampled source counts sum to 285,000, while the final unique negative set contains 282,415. Its printed per-source percentages use the post-deduplication total as denominator, so they are not mutually exclusive shares and can sum above 100%. Report source-level counts and the final unique count separately.
+7. **Runtime compatibility.** The source imports Volatility 3 internals and Transformers APIs. Validate it in a clean Python 3.11 environment against the precise Volatility 3 and Transformers versions used for deployment.
 
 These items are documented for transparency. They have not been silently changed in the published source because preserving the submitted thesis implementation is important for traceability.
 
