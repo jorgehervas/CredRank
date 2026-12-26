@@ -44,15 +44,18 @@ The supplied Colab notebook contains a separate dataset-building execution. Its 
 
 The split uses an 80/20 train-validation split with `random_state=42` and stratification by label.
 
-The selected negative pool is reported as:
+The code assigns source-level sampling quotas and then merges the sampled lists with a global `set`:
 
-| Negative source | Selected samples | Share of negatives |
-|---|---:|---:|
-| Volatility-derived strings | 243,196 | 86.1% |
-| Synthetic hard negatives | 19,911 | 7.1% |
-| WikiText-derived easy negatives | 4,143 | 1.5% |
-| Chat/crawl text | 17,750 | 6.3% |
-| **Total** | **282,415** | **100%** |
+| Negative source | Source-level sampled count |
+|---|---:|
+| Volatility-derived strings | 243,196 |
+| Synthetic hard negatives | 19,911 |
+| WikiText-derived easy negatives | 4,143 |
+| Chat/crawl text | 17,750 |
+| **Sum before cross-source deduplication** | **285,000** |
+| **Final unique negative strings** | **282,415** |
+
+The source-level counts sum to 285,000, while the final negative set contains 282,415 strings. The 2,585 difference is consistent with duplicate strings appearing across source lists and being removed by the final global deduplication. The notebook's printed per-source percentages divide each source count by the already-deduplicated total, so they are not mutually exclusive shares and should not be presented as a normalized 100% breakdown.
 
 The notebook configuration requests 300,000 samples with a 5% password ratio; the executed output reports 308,569 final examples after augmentation and additional generated positive samples. The observed counts above are used here rather than the configured target.
 
