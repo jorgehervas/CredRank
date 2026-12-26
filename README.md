@@ -66,6 +66,13 @@ Select specific models with `--models roberta,passgpt`. Use `--save-scores resul
 
 The benchmark design, dataset composition and evaluation protocol are summarized in [docs/benchmark.md](docs/benchmark.md). The original notebook and datasets are not included in this initial snapshot; they require privacy, reproducibility and licensing review.
 
+## Documentation
+
+- [Architecture and data flow](docs/architecture.md)
+- [Benchmark and experimental results](docs/benchmark.md)
+- [Model checkpoint setup](docs/models.md)
+- [Initial code review and validation items](docs/code-review.md)
+
 ## Limitations
 
 - Model checkpoints must be supplied separately.
