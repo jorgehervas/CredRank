@@ -1,1 +1,1 @@
-Model checkpoint directories (`passgpt`, `bert`, `roberta`, `canine`) are supplied separately. See `../../../docs/models.md`.
+Model checkpoint directories (`passgpt`, `bert`, `roberta`, `canine`) are supplied separately. See `../../docs/models.md`.
